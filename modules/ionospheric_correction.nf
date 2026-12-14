@@ -23,7 +23,7 @@ process observation_start_time {
 
         hdu = fits.open("${q_cube}")
         header = hdu[0].header
-        print(header["DATE"], end="")
+        print(header["DATE-OBS"], end="")
         """
 }
 
@@ -47,7 +47,7 @@ process observation_end_time {
 
         hdu = fits.open("${q_cube}")
         header = hdu[0].header
-        start = Time(header["DATE"])
+        start = Time(header["DATE-OBS"])
         duration = float(header["DURATION"])
         end = start + duration * u.second
 
